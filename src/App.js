@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
 import Seeder from "./components/Seeder";
 
@@ -474,6 +475,7 @@ export default function App() {
           <p>Dominique Desert · Howard University · Computer engineering</p>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
