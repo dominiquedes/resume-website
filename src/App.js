@@ -88,9 +88,9 @@ export default function App() {
               <h1 id="intro-heading">Dominique Desert</h1>
             </div>
             <p className="lede">
-              Computer engineering and mathematics at Howard University, class of
-              2030. I ship work with a number on it: a model error, a download
-              count, or users who came back.
+              Computer engineering and mathematics at Howard University, expected
+              May 2030. This page follows the resume: a live tracker, a sentiment
+              pipeline with a measured baseline, and models served from Flask.
             </p>
             <div className="hero-actions">
               <a className="button" href={`mailto:${EMAIL}`}>
@@ -99,8 +99,11 @@ export default function App() {
               <a className="button button-ghost" href="#work">
                 See the work
               </a>
-              <a className="text-link" href={`${PUBLIC_URL}/resume.pdf`}>
-                Resume PDF
+              <a className="text-link" href={`${PUBLIC_URL}/resume-dmv.pdf`}>
+                Resume, DC
+              </a>
+              <a className="text-link" href={`${PUBLIC_URL}/resume-nyc.pdf`}>
+                Resume, NJ
               </a>
             </div>
           </div>
@@ -108,7 +111,7 @@ export default function App() {
           <dl className="dossier">
             <div>
               <dt>School</dt>
-              <dd>B.S. Computer Engineering, minor in Mathematics. Howard University, 2030.</dd>
+              <dd>B.S. Computer Engineering, minor in Mathematics. Howard University, expected May 2030.</dd>
             </div>
             <div>
               <dt>Based</dt>
@@ -116,30 +119,30 @@ export default function App() {
             </div>
             <div>
               <dt>Now</dt>
-              <dd>Machine learning and computer vision. Learning C and computer architecture.</dd>
+              <dd>FinBERT sentiment and tabular models. Coursework so far is Computer Science I.</dd>
             </div>
             <div>
               <dt>Also</dt>
-              <dd>Howard soccer starter. Captained Haiti’s U17 national team.</dd>
+              <dd>Howard soccer starter, NCAA Division I. Captained Haiti’s U17 team.</dd>
             </div>
           </dl>
 
           <ul className="stats" aria-label="Results">
             <li>
-              <b>$11.30</b>
-              <span>Mean absolute error predicting Airbnb listing prices</span>
+              <b>79%</b>
+              <span>Agreement between a TF-IDF baseline and FinBERT on 523 documents</span>
             </li>
             <li>
-              <b>0.87</b>
-              <span>R² for that same neural net, XGBoost, and forest ensemble</span>
+              <b>0.47</b>
+              <span>Macro F1 of that baseline. It misses the rare negative class</span>
             </li>
             <li>
-              <b>1,000+</b>
-              <span>Downloads of firebase-populator on PyPI</span>
+              <b>6</b>
+              <span>Stages an application moves through in the internship tracker</span>
             </li>
             <li>
-              <b>200+</b>
-              <span>Weekly users of DataViz before hosting costs closed it</span>
+              <b>PyPI</b>
+              <span>firebase-populator, published to seed Firestore from a template</span>
             </li>
           </ul>
         </section>
@@ -147,31 +150,137 @@ export default function App() {
         <section id="work" className="section wrap" data-section aria-labelledby="work-heading">
           <header className="section-intro">
             <p className="kicker">Selected work</p>
-            <h2 id="work-heading">Four projects worth opening.</h2>
+            <h2 id="work-heading">The five projects on the resume.</h2>
             <p>
-              Each one left the laptop. A model with a measured error, a package
-              strangers installed, a tool with a weekly audience, and a tracker
-              I use to run my own search.
+              FinSight leads. The tracker, the price model, DataViz, and the
+              package follow.
             </p>
           </header>
 
           <article className="project">
             <p className="index">01</p>
             <div className="project-copy">
-              <h3>Airbnb price model</h3>
-              <p className="result">$11.30 MAE · 0.87 R²</p>
+              <h3>FinSight</h3>
+              <p className="result">79% agreement · 0.47 macro F1</p>
               <p>
-                Predicted listing prices with a stacked neural network, XGBoost,
-                and a random forest. The preprocessing is the part I would walk
-                through in an interview: validation, outlier removal, and
-                interaction features before any model saw the table.
+                The pipeline collects a stock’s news from NewsAPI and posts from
+                X, scores sentiment with FinBERT, and asks Qwen2.5-7B-Instruct
+                for an analyst brief. The brief can cite only features the
+                pipeline already computed.
               </p>
               <p>
-                The network was tuned with batch normalization, dropout, and
-                Huber loss, so a few extreme listings could not own the error.
+                A TF-IDF and logistic regression baseline was checked against
+                FinBERT labels on 523 documents. They agreed 79% of the time.
+                Macro F1 was 0.47, and the baseline misses the rare negative
+                class.
+              </p>
+              <p className="tools">Python · FinBERT · scikit-learn · Qwen2.5-7B-Instruct</p>
+              <p className="links">
+                <a
+                  href="https://github.com/dominiquedes/NLP_Final_Project"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </p>
+            </div>
+            <div className="project-aside">
+              <div className="slip" aria-label="FinSight baseline">
+                <p className="slip-kicker">523 documents</p>
+                <ol>
+                  <li>
+                    <span>FinBERT</span>
+                    <span>Labels</span>
+                  </li>
+                  <li>
+                    <span>TF-IDF</span>
+                    <span>Baseline</span>
+                  </li>
+                  <li>
+                    <span>Logistic regression</span>
+                    <span>Baseline</span>
+                  </li>
+                </ol>
+                <div className="slip-out">
+                  <p>
+                    <strong>79%</strong>
+                    <span>Agreement</span>
+                  </p>
+                  <p>
+                    <strong>0.47</strong>
+                    <span>Macro F1</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article className="project">
+            <p className="index">02</p>
+            <div className="project-copy">
+              <h3>Internship tracker</h3>
+              <p className="result">Paste a posting. Six stages after that.</p>
+              <p>
+                Sign in and paste a job URL. The app extracts the title, company,
+                pay, and location into an editable grid. React is on Vercel. The
+                Flask API is on Render.
+              </p>
+              <p>
+                Supabase Auth issues the token. The API creates, edits, and
+                deletes applications across six stages. Notes sit on the row, and
+                a city list stays on one line until it is opened — “Miami, FL + 3”.
+              </p>
+              <p className="tools">React · Flask · Supabase · BeautifulSoup</p>
+              <p className="links">
+                <a
+                  href="https://appliedsheets.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live app
+                </a>
+              </p>
+            </div>
+            <div className="project-aside">
+              <div className="slip" aria-label="Fields pulled from a posting">
+                <p className="slip-kicker">Pulled from the URL</p>
+                <ol>
+                  <li>
+                    <span>Title</span>
+                    <span>Role</span>
+                  </li>
+                  <li>
+                    <span>Company</span>
+                    <span>Employer</span>
+                  </li>
+                  <li>
+                    <span>Pay</span>
+                    <span>Compensation</span>
+                  </li>
+                  <li>
+                    <span>Location</span>
+                    <span>Condensed</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article className="project project-solo">
+            <p className="index">03</p>
+            <div className="project-copy">
+              <h3>Airbnb price prediction</h3>
+              <p className="result">NYC listings, served from Flask</p>
+              <p>
+                Location, room-ratio, and amenity features came off NYC listings
+                before any model trained. The comparison was a neural network, a
+                random forest, and a stacked random forest plus XGBoost.
+              </p>
+              <p>
                 Predictions are served from a Flask REST API and a web dashboard.
               </p>
-              <p className="tools">Python · TensorFlow · XGBoost · scikit-learn · Flask</p>
+              <p className="tools">Python · TensorFlow/Keras · scikit-learn · XGBoost · Flask</p>
               <p className="links">
                 <a
                   href="https://github.com/dominiquedes/airbnb_ml_nn"
@@ -182,84 +291,19 @@ export default function App() {
                 </a>
               </p>
             </div>
-            <div className="project-aside">
-              <div className="slip" aria-label="Ensemble result">
-                <p className="slip-kicker">Held-out listings</p>
-                <ol>
-                  <li>
-                    <span>Neural network</span>
-                    <span>Huber loss</span>
-                  </li>
-                  <li>
-                    <span>XGBoost</span>
-                    <span>Tabular</span>
-                  </li>
-                  <li>
-                    <span>Random forest</span>
-                    <span>Ensemble</span>
-                  </li>
-                </ol>
-                <div className="slip-out">
-                  <p>
-                    <strong>$11.30</strong>
-                    <span>MAE</span>
-                  </p>
-                  <p>
-                    <strong>0.87</strong>
-                    <span>R²</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article className="project project-solo">
-            <p className="index">02</p>
-            <div className="project-copy">
-              <h3>Internship tracker</h3>
-              <p className="result">Paste a posting. Keep the pipeline honest.</p>
-              <p>
-                Sign in, paste a job URL, and the app pulls the title, company,
-                pay, and location into an editable grid. Each application moves
-                through five stages. Values stay on one line until you need the
-                rest — a city list reads as “Miami, Florida + 3” until it is
-                opened.
-              </p>
-              <p className="tools">React · Flask · Supabase · Web scraping</p>
-              <p className="links">
-                <a
-                  href="https://appliedsheets.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live app
-                </a>
-                <a
-                  href="https://github.com/dominiquedes/internship-tracker"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-              </p>
-            </div>
           </article>
 
           <article className="project">
-            <p className="index">03</p>
+            <p className="index">04</p>
             <div className="project-copy">
               <h3>DataViz</h3>
-              <p className="result">200+ weekly users, then a clean shutdown</p>
+              <p className="result">Upload a CSV. Leave with the charts.</p>
               <p>
-                Upload a CSV. The app cleans it, removes outliers, runs PCA and
-                K-Means, and draws the charts and a short visual summary. It
-                grew to more than 200 weekly users.
+                The app cleans the file and removes outliers, then draws
+                distributions, a correlation heatmap, a PCA projection, and
+                K-Means clusters.
               </p>
-              <p>
-                Hosting costs outgrew the funding, so I closed the free service.
-                I left it free until it went offline.
-              </p>
-              <p className="tools">Flask · Pandas · NumPy · Matplotlib · Seaborn</p>
+              <p className="tools">Flask · pandas · scikit-learn · Matplotlib · Seaborn</p>
               <p className="links">
                 <a
                   href="https://github.com/dominiquedes/DataViz"
@@ -271,29 +315,41 @@ export default function App() {
               </p>
             </div>
             <div className="project-aside">
-              <blockquote className="pull">
-                <p>200+</p>
-                <footer>weekly users, on a student hosting budget</footer>
-              </blockquote>
+              <div className="slip" aria-label="Charts DataViz draws">
+                <p className="slip-kicker">Generated from the file</p>
+                <ol>
+                  <li>
+                    <span>Distributions</span>
+                    <span>Columns</span>
+                  </li>
+                  <li>
+                    <span>Heatmap</span>
+                    <span>Correlation</span>
+                  </li>
+                  <li>
+                    <span>PCA</span>
+                    <span>Projection</span>
+                  </li>
+                  <li>
+                    <span>K-Means</span>
+                    <span>Clusters</span>
+                  </li>
+                </ol>
+              </div>
             </div>
           </article>
 
           <article className="project">
-            <p className="index">04</p>
+            <p className="index">05</p>
             <div className="project-copy">
               <h3>firebase-populator</h3>
-              <p className="result">1,000+ downloads on PyPI</p>
+              <p className="result">Published on PyPI, 2024</p>
               <p>
-                A Python package that seeds Firestore from a template. Fields can
-                be a fixed value or a function of the row index, which is how you
-                generate a thousand documents without writing a thousand
-                dictionaries by hand.
+                A Python package that seeds a Firestore collection from a
+                template. A field can be a fixed value or a generated one, so a
+                batch of documents does not have to be written out by hand.
               </p>
-              <p>
-                I published it as firebase-populator. The preview uses the same
-                template as the README.
-              </p>
-              <p className="tools">Python · Firebase Admin · Firestore</p>
+              <p className="tools">Python · Firebase Admin SDK</p>
               <p className="links">
                 <a
                   href="https://pypi.org/project/firebase-populator/"
@@ -302,13 +358,6 @@ export default function App() {
                 >
                   PyPI
                 </a>
-                <a
-                  href="https://github.com/dominiquedes/firebase_populator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
               </p>
             </div>
             <div className="project-aside">
@@ -316,36 +365,6 @@ export default function App() {
             </div>
           </article>
 
-          <div className="also">
-            <h3>Also public</h3>
-            <ul>
-              <li>
-                <a
-                  href="https://github.com/dominiquedes/ml_ai_project"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Restaurant tip prediction.
-                </a>{" "}
-                Linear regression beat the neural net on that dataset, so linear
-                regression is the model I recommended.
-              </li>
-              <li>
-                <a
-                  href="https://github.com/dominiquedes/sentiment_analysis_crypto"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Crypto sentiment.
-                </a>{" "}
-                News headlines scored in the browser, with a plain warning that
-                it is not investment advice.
-              </li>
-              <li>
-                Sold my first app, CoreIdea, at 15. Still building.
-              </li>
-            </ul>
-          </div>
         </section>
 
         <section id="record" className="section wrap" data-section aria-labelledby="record-heading">
@@ -353,42 +372,43 @@ export default function App() {
             <p className="kicker">Record</p>
             <h2 id="record-heading">Education and experience</h2>
             <p>
-              The engineering is the job. Soccer and a dinner rush are how I
-              practice showing up when the schedule is fixed.
+              School, two teams, and a summer on expo. The dates match the
+              resume.
             </p>
           </header>
 
           <div className="record">
             <article>
-              <p className="meta">Washington, DC · Expected 2030</p>
+              <p className="meta">Washington, DC · Expected May 2030</p>
               <h3>Howard University</h3>
               <p>
                 Bachelor of Science in Computer Engineering, minor in
-                Mathematics. Coursework and projects sit in machine learning,
-                with C and computer architecture in progress.
+                Mathematics. Relevant coursework: Computer Science I.
               </p>
             </article>
             <article>
-              <p className="meta">Student-athlete · 2026 – present</p>
+              <p className="meta">NCAA Division I · 2026 – present</p>
               <h3>Howard women’s soccer</h3>
               <p>
-                Starter. NEC Rookie of the Week. More than 800 minutes played.
+                Starter. NEC Rookie of the Week. More than 800 minutes played
+                alongside a full engineering course load.
               </p>
             </article>
             <article>
-              <p className="meta">Federation of Haitian Football · 2023 – present</p>
+              <p className="meta">Fédération Haïtienne de Football · 2023 – present</p>
               <h3>Haiti U20 national team</h3>
               <p>
-                Captained the U17 national team at Concacaf in 2025. More than
-                10 international appearances, with 2 goals and 5 assists.
+                Captained the U17 national team at the 2025 Concacaf
+                championship. More than 10 international appearances, with 2
+                goals and 5 assists.
               </p>
             </article>
             <article>
               <p className="meta">Park Ridge, NJ · Feb 2026 – Jun 2026</p>
-              <h3>The Pier</h3>
+              <h3>The Pier at 192</h3>
               <p>
-                Restaurant expo. Took orders, processed payments, and coordinated
-                food with the kitchen through service.
+                Restaurant worker. Took orders, processed payments, and ran expo
+                between the dining room and the kitchen during peak service.
               </p>
             </article>
           </div>
@@ -397,23 +417,15 @@ export default function App() {
           <dl className="stack">
             <div>
               <dt>Languages</dt>
-              <dd>Python, JavaScript, TypeScript, SQL, HTML/CSS, C</dd>
+              <dd>Python, JavaScript, SQL, HTML/CSS</dd>
             </div>
             <div>
-              <dt>Frameworks</dt>
-              <dd>React, Next.js, Flask, Node.js, Django</dd>
+              <dt>Libraries</dt>
+              <dd>React, Flask, scikit-learn, XGBoost, TensorFlow/Keras, Hugging Face Transformers, pandas, NumPy, Matplotlib, Seaborn</dd>
             </div>
             <div>
-              <dt>Machine learning</dt>
-              <dd>TensorFlow, PyTorch, scikit-learn, XGBoost, pandas, NumPy, Matplotlib, Hugging Face</dd>
-            </div>
-            <div>
-              <dt>Data</dt>
-              <dd>Firebase, Firestore, MongoDB, Supabase, Postgres</dd>
-            </div>
-            <div>
-              <dt>Making</dt>
-              <dd>Git, Arduino, Fusion 360</dd>
+              <dt>Platforms</dt>
+              <dd>Supabase (PostgreSQL, Auth), Firebase/Firestore, Git, Vercel, Render, REST APIs</dd>
             </div>
           </dl>
         </section>
@@ -460,8 +472,12 @@ export default function App() {
               </a>
             </li>
             <li>
-              <span>Resume</span>
-              <a href={`${PUBLIC_URL}/resume.pdf`}>Download PDF</a>
+              <span>Resume, DC</span>
+              <a href={`${PUBLIC_URL}/resume-dmv.pdf`}>Download PDF</a>
+            </li>
+            <li>
+              <span>Resume, NJ</span>
+              <a href={`${PUBLIC_URL}/resume-nyc.pdf`}>Download PDF</a>
             </li>
           </ul>
           <p className="copy-status" role="status">

@@ -7,7 +7,9 @@ test("introduces Dominique Desert", () => {
   expect(
     screen.getByRole("heading", { level: 1, name: /dominique desert/i })
   ).toBeInTheDocument();
-  expect(screen.getAllByText(/\$11\.30/).length).toBeGreaterThan(0);
+  expect(
+    screen.getAllByRole("link", { name: /github/i }).map((link) => link.getAttribute("href"))
+  ).toContain("https://github.com/dominiquedes/NLP_Final_Project");
 });
 
 test("links the internship tracker to the live app", () => {
